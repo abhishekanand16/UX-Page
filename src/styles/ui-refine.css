@@ -1,0 +1,217 @@
+/* UI-refine semantic tokens — oklch teal accent ~195, zinc neutrals ~260 */
+
+:root {
+  --color-bg-canvas: oklch(98% 0.004 260);
+  --color-bg-surface: oklch(100% 0 0);
+  --color-bg-surface-elevated: oklch(99% 0.003 260);
+  --color-bg-surface-overlay: oklch(100% 0 0 / 80%);
+  --color-border-default: oklch(90% 0.008 260);
+  --color-border-subtle: oklch(94% 0.006 260);
+  --color-text-primary: oklch(22% 0.015 260);
+  --color-text-secondary: oklch(45% 0.012 260);
+  --color-text-muted: oklch(58% 0.01 260);
+  --color-accent-primary: oklch(52% 0.12 195);
+  --color-accent-hover: oklch(58% 0.13 195);
+  --color-accent-subtle: oklch(94% 0.04 195);
+  --color-accent-foreground: oklch(100% 0 0);
+  --color-status-success: oklch(55% 0.14 155);
+  --color-status-warning: oklch(72% 0.14 85);
+  --color-status-error: oklch(55% 0.18 25);
+  --color-shadow-card: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --color-glow-accent: oklch(52% 0.12 195 / 15%);
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 88px;
+  --topbar-height: 72px;
+}
+
+html.dark {
+  --color-bg-canvas: oklch(14% 0.012 260);
+  --color-bg-surface: oklch(18% 0.014 260);
+  --color-bg-surface-elevated: oklch(22% 0.016 260);
+  --color-bg-surface-overlay: oklch(26% 0.018 260);
+  --color-border-default: oklch(28% 0.018 260);
+  --color-border-subtle: oklch(22% 0.014 260 / 60%);
+  --color-text-primary: oklch(96% 0.005 260);
+  --color-text-secondary: oklch(72% 0.008 260);
+  --color-text-muted: oklch(55% 0.01 260);
+  --color-accent-primary: oklch(72% 0.11 195);
+  --color-accent-hover: oklch(78% 0.12 195);
+  --color-accent-subtle: oklch(28% 0.06 195);
+  --color-accent-foreground: oklch(14% 0.02 260);
+  --color-status-success: oklch(72% 0.12 155);
+  --color-status-warning: oklch(80% 0.12 85);
+  --color-status-error: oklch(70% 0.16 25);
+  --color-shadow-card: none;
+  --color-glow-accent: oklch(72% 0.11 195 / 12%);
+}
+
+/* Deep Node profile — subtle radial accent glow on canvas */
+.uirefine-dashboard {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+html.dark .uirefine-dashboard {
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -20%,
+    var(--color-glow-accent),
+    transparent 70%
+  );
+}
+
+.uirefine-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: 1.5rem;
+  box-shadow: var(--color-shadow-card);
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+html.dark .uirefine-card {
+  border-color: oklch(100% 0 0 / 10%);
+  box-shadow: none;
+}
+
+.uirefine-card-elevated {
+  background-color: var(--color-bg-surface-elevated);
+}
+
+.uirefine-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  white-space: nowrap;
+}
+
+.uirefine-nav-item:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+.uirefine-nav-item:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.uirefine-nav-item-active {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-primary);
+}
+
+.uirefine-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.uirefine-icon-btn:hover {
+  background-color: var(--color-bg-surface-overlay);
+  color: var(--color-text-primary);
+}
+
+.uirefine-icon-btn:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.uirefine-search {
+  height: 40px;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 12px 0 40px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.uirefine-search::placeholder {
+  color: var(--color-text-muted);
+}
+
+.uirefine-search:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+.uirefine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.uirefine-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.uirefine-pill-success .uirefine-pill-dot {
+  background-color: var(--color-status-success);
+  box-shadow: 0 0 6px var(--color-status-success);
+}
+
+.uirefine-pill-warning .uirefine-pill-dot {
+  background-color: var(--color-status-warning);
+  box-shadow: 0 0 6px var(--color-status-warning);
+}
+
+.uirefine-pill-error .uirefine-pill-dot {
+  background-color: var(--color-status-error);
+  box-shadow: 0 0 6px var(--color-status-error);
+}
+
+.uirefine-filter-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--color-border-default);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.uirefine-filter-btn:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+.uirefine-filter-btn:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.uirefine-filter-btn-active {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}

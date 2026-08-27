@@ -1,0 +1,301 @@
+/* Glass-UI — Liquid Glass material system */
+
+:root {
+  --glass-accent-primary: oklch(60% 0.2 240);
+  --glass-accent-primary-end: oklch(70% 0.1 220);
+  --glass-accent-success: oklch(65% 0.18 145);
+  --glass-accent-alert: oklch(60% 0.2 25);
+  --glass-text-primary: oklch(20% 0 0);
+  --glass-text-secondary: oklch(45% 0 0);
+  --glass-chart-stroke: oklch(60% 0.2 240);
+  --glass-chart-fill-start: oklch(60% 0.2 240 / 0.35);
+  --glass-chart-fill-end: oklch(60% 0.2 240 / 0);
+  --glass-aurora-1: oklch(85% 0.08 240);
+  --glass-aurora-2: oklch(90% 0.06 280);
+  --glass-aurora-3: oklch(88% 0.05 200);
+  --glass-sidebar-width: 280px;
+  --glass-sidebar-collapsed: 88px;
+  --glass-topbar-height: 72px;
+}
+
+.dark {
+  --glass-text-primary: oklch(98% 0 0);
+  --glass-text-secondary: oklch(70% 0 0);
+  --glass-chart-stroke: oklch(65% 0.18 240);
+  --glass-chart-fill-start: oklch(65% 0.18 240 / 0.4);
+  --glass-chart-fill-end: oklch(65% 0.18 240 / 0);
+  --glass-aurora-1: oklch(18% 0.06 260);
+  --glass-aurora-2: oklch(14% 0.08 280);
+  --glass-aurora-3: oklch(12% 0.05 220);
+}
+
+/* Level 0 — Aurora void */
+.glass-aurora-void {
+  position: relative;
+  min-height: 100vh;
+  background: var(--glass-aurora-3);
+  overflow: hidden;
+}
+
+.glass-aurora-void::before,
+.glass-aurora-void::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-aurora-void::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, var(--glass-aurora-1) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, var(--glass-aurora-2) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 70% at 50% 90%, var(--glass-aurora-1) 0%, transparent 45%);
+  opacity: 0.85;
+}
+
+.glass-aurora-void::after {
+  background: radial-gradient(circle at 70% 60%, oklch(60% 0.15 240 / 0.08) 0%, transparent 40%);
+}
+
+/* Level 1 — Base glass (sidebar, shell) */
+.glass-level-1 {
+  background: rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.dark .glass-level-1 {
+  background: rgb(10 10 10 / 0.6);
+  backdrop-filter: blur(40px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Level 2 — Float panels (cards, topbar) */
+.glass-level-2 {
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  box-shadow: 0 8px 32px rgb(31 38 135 / 0.08);
+}
+
+.dark .glass-level-2 {
+  background: rgb(10 10 10 / 0.65);
+  backdrop-filter: blur(40px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+}
+
+/* Level 3 — Controls (pills, inputs) */
+.glass-level-3 {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08));
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.dark .glass-level-3 {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04));
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+/* Liquid card with specular highlight */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  transition: background-color 300ms ease-out, box-shadow 300ms ease-out, border-color 300ms ease-out;
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 32px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+}
+
+.glass-card:hover {
+  box-shadow: 0 8px 32px rgb(31 38 135 / 0.15);
+}
+
+.dark .glass-card:hover {
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
+}
+
+/* Glass pill badge */
+.glass-pill {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.dark .glass-pill {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+/* Glass row (activity list) */
+.glass-row {
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.glass-row:hover {
+  background: rgb(255 255 255 / 0.35);
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.dark .glass-row {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.dark .glass-row:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+/* Filter pill active state */
+.glass-filter-pill {
+  border-radius: 9999px;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.glass-filter-pill[data-active="true"] {
+  background: linear-gradient(135deg, var(--glass-accent-primary), var(--glass-accent-primary-end));
+  color: white;
+  box-shadow: 0 0 20px oklch(60% 0.2 240 / 0.35);
+}
+
+.glass-filter-pill[data-active="false"] {
+  background: rgb(255 255 255 / 0.15);
+  color: var(--glass-text-secondary);
+  border: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.dark .glass-filter-pill[data-active="false"] {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+/* Nav active glow */
+.glass-nav-active {
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 20px rgb(255 255 255 / 0.3);
+}
+
+.dark .glass-nav-active {
+  background: rgb(255 255 255 / 0.15);
+  box-shadow: 0 0 20px rgb(255 255 255 / 0.15);
+}
+
+/* Accent gradient text */
+.glass-accent-gradient {
+  background: linear-gradient(135deg, var(--glass-accent-primary), var(--glass-accent-primary-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Icon button — 44px touch target */
+.glass-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  transition: background-color 200ms ease-out, transform 150ms ease-out;
+}
+
+.glass-icon-btn:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.glass-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.glass-icon-btn:focus-visible {
+  outline: 2px solid var(--glass-accent-primary);
+  outline-offset: 2px;
+}
+
+.dark .glass-icon-btn:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* Search input inset */
+.glass-search {
+  background: rgb(0 0 0 / 0.05);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  transition: border-color 200ms ease-out, background-color 200ms ease-out;
+}
+
+.glass-search:focus {
+  outline: none;
+  border-color: oklch(60% 0.2 240 / 0.5);
+  background: rgb(0 0 0 / 0.03);
+}
+
+.dark .glass-search {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.dark .glass-search:focus {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Sidebar width transition */
+.glass-sidebar {
+  width: var(--glass-sidebar-width);
+  transition: width 300ms ease-out;
+}
+
+.glass-sidebar[data-collapsed="true"] {
+  width: var(--glass-sidebar-collapsed);
+}
+
+.glass-sidebar-label {
+  transition: opacity 200ms ease-out, width 200ms ease-out;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.glass-sidebar[data-collapsed="true"] .glass-sidebar-label {
+  opacity: 0;
+  width: 0;
+}
+
+@media (max-width: 767px) {
+  .glass-sidebar {
+    position: fixed;
+    z-index: 40;
+    height: 100%;
+  }
+
+  .glass-level-2,
+  .glass-level-1 {
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+  }
+}
