@@ -304,7 +304,7 @@ export default function UIRefineDashboard({
             </div>
           </div>
 
-          <nav className="uirefine-nav-scroll flex flex-wrap items-center gap-2" aria-label="Dashboard sections">
+          <nav className="uirefine-nav-scroll flex items-center gap-2" aria-label="Dashboard sections">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -322,7 +322,7 @@ export default function UIRefineDashboard({
       </header>
 
       <main className="mx-auto max-w-[1280px] w-full px-3 pb-8 pt-4 sm:px-5 sm:pt-6">
-        <div className="flex flex-wrap items-center gap-3 mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-6 sm:justify-start">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Time range">
             {RANGES.map((r) => (
               <button

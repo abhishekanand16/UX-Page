@@ -225,6 +225,9 @@ html.dark .uirefine-card {
     scrollbar-width: none;
     gap: 8px;
     padding-bottom: 2px;
+    margin: 0 -4px;
+    padding-left: 4px;
+    padding-right: 4px;
   }
 
   .uirefine-nav-scroll::-webkit-scrollbar {

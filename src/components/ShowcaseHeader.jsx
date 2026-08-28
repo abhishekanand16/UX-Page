@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Copy, Moon, Palette, Sun, X } from "lucide-react";
 import { ACCENT_PALETTES, BG_PALETTES, CUSTOM_PALETTE_ID } from "../config/palettes";
 
@@ -62,6 +63,23 @@ function CustomColorPicker({ label, value, active, onSelect, onChange }) {
   );
 }
 
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia(`(max-width: ${breakpoint}px)`).matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const handler = (event) => setIsMobile(event.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, [breakpoint]);
+
+  return isMobile;
+}
+
 export default function ShowcaseHeader({
   activePage,
   onPageChange,
@@ -81,12 +99,13 @@ export default function ShowcaseHeader({
   copyFeedback,
 }) {
   const panelRef = useRef(null);
+  const isMobile = useIsMobile();
   const accentPresets = ACCENT_PALETTES[activePage] ?? {};
   const bgPresets = BG_PALETTES[activePage] ?? {};
   const isDark = theme === "dark";
 
   useEffect(() => {
-    if (!settingsOpen) return;
+    if (!settingsOpen || isMobile) return;
     const handleClick = (e) => {
       if (panelRef.current && !panelRef.current.contains(e.target)) {
         onSettingsToggle(false);
@@ -94,7 +113,84 @@ export default function ShowcaseHeader({
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
-  }, [settingsOpen, onSettingsToggle]);
+  }, [settingsOpen, onSettingsToggle, isMobile]);
+
+  useEffect(() => {
+    if (!settingsOpen || !isMobile) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [settingsOpen, isMobile]);
+
+  const panelContent = settingsOpen ? (
+    <>
+      <div
+        className="showcase-panel-backdrop"
+        aria-hidden="true"
+        onClick={() => onSettingsToggle(false)}
+      />
+      <div className="showcase-panel" role="dialog" aria-label="Color palettes">
+        <div className="showcase-panel-header">
+          <div>
+            <h3 className="showcase-panel-title">Color Palettes</h3>
+            <p className="showcase-panel-subtitle">
+              Pick accent and background for {PAGES.find((p) => p.id === activePage)?.label}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="showcase-icon-btn showcase-icon-btn-sm"
+            aria-label="Close palettes"
+            onClick={() => onSettingsToggle(false)}
+          >
+            <X size={14} />
+          </button>
+        </div>
+
+        <p className="showcase-panel-label">Accent</p>
+        <div className="showcase-palette-chips">
+          {Object.entries(accentPresets).map(([id, preset]) => (
+            <PaletteChip
+              key={id}
+              label={preset.label}
+              swatch={preset.swatch}
+              active={accentId === id}
+              onClick={() => onAccentChange(id)}
+            />
+          ))}
+        </div>
+        <CustomColorPicker
+          label="Custom accent"
+          value={customAccent}
+          active={accentId === CUSTOM_PALETTE_ID}
+          onSelect={() => onAccentChange(CUSTOM_PALETTE_ID)}
+          onChange={onCustomAccentChange}
+        />
+
+        <p className="showcase-panel-label">Background</p>
+        <div className="showcase-palette-chips">
+          {Object.entries(bgPresets).map(([id, preset]) => (
+            <PaletteChip
+              key={id}
+              label={preset.label}
+              swatch={preset.swatch}
+              active={bgId === id}
+              onClick={() => onBgChange(id)}
+            />
+          ))}
+        </div>
+        <CustomColorPicker
+          label="Custom background"
+          value={customBg}
+          active={bgId === CUSTOM_PALETTE_ID}
+          onSelect={() => onBgChange(CUSTOM_PALETTE_ID)}
+          onChange={onCustomBgChange}
+        />
+      </div>
+    </>
+  ) : null;
 
   return (
     <header className="showcase-header">
@@ -123,11 +219,11 @@ export default function ShowcaseHeader({
           ))}
         </div>
 
-        <div className="showcase-header-divider" aria-hidden="true" />
+        <div className="showcase-header-divider showcase-header-divider-desktop" aria-hidden="true" />
 
         <button
           type="button"
-          className="showcase-theme-toggle"
+          className="showcase-theme-toggle showcase-theme-toggle-desktop"
           onClick={() => onThemeChange(isDark ? "light" : "dark")}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
@@ -136,6 +232,15 @@ export default function ShowcaseHeader({
       </div>
 
       <div className="showcase-header-actions" ref={panelRef}>
+        <button
+          type="button"
+          className="showcase-theme-toggle showcase-theme-toggle-mobile"
+          onClick={() => onThemeChange(isDark ? "light" : "dark")}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {isDark ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
+        </button>
+
         <button
           type="button"
           className="showcase-icon-btn"
@@ -155,71 +260,14 @@ export default function ShowcaseHeader({
           <Copy size={18} />
         </button>
 
-        {settingsOpen && (
-          <div className="showcase-panel" role="dialog" aria-label="Color palettes">
-            <div className="showcase-panel-header">
-              <div>
-                <h3 className="showcase-panel-title">Color Palettes</h3>
-                <p className="showcase-panel-subtitle">
-                  Pick accent and background for {PAGES.find((p) => p.id === activePage)?.label}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="showcase-icon-btn showcase-icon-btn-sm"
-                aria-label="Close palettes"
-                onClick={() => onSettingsToggle(false)}
-              >
-                <X size={14} />
-              </button>
-            </div>
-
-            <p className="showcase-panel-label">Accent</p>
-            <div className="showcase-palette-chips">
-              {Object.entries(accentPresets).map(([id, preset]) => (
-                <PaletteChip
-                  key={id}
-                  label={preset.label}
-                  swatch={preset.swatch}
-                  active={accentId === id}
-                  onClick={() => onAccentChange(id)}
-                />
-              ))}
-            </div>
-            <CustomColorPicker
-              label="Custom accent"
-              value={customAccent}
-              active={accentId === CUSTOM_PALETTE_ID}
-              onSelect={() => onAccentChange(CUSTOM_PALETTE_ID)}
-              onChange={onCustomAccentChange}
-            />
-
-            <p className="showcase-panel-label">Background</p>
-            <div className="showcase-palette-chips">
-              {Object.entries(bgPresets).map(([id, preset]) => (
-                <PaletteChip
-                  key={id}
-                  label={preset.label}
-                  swatch={preset.swatch}
-                  active={bgId === id}
-                  onClick={() => onBgChange(id)}
-                />
-              ))}
-            </div>
-            <CustomColorPicker
-              label="Custom background"
-              value={customBg}
-              active={bgId === CUSTOM_PALETTE_ID}
-              onSelect={() => onBgChange(CUSTOM_PALETTE_ID)}
-              onChange={onCustomBgChange}
-            />
-          </div>
-        )}
+        {!isMobile && panelContent}
 
         {copyFeedback && (
           <span className="showcase-copy-hint">Copied!</span>
         )}
       </div>
+
+      {isMobile && settingsOpen && createPortal(panelContent, document.body)}
     </header>
   );
 }
