@@ -18,6 +18,10 @@ npm run build
 npm run preview
 ```
 
+## PWA
+
+The app is installable as a Progressive Web App. After building, open the preview or production URL and use **Add to Home Screen** (mobile) or the install prompt (desktop Chrome). Offline caching is handled by the service worker via `vite-plugin-pwa`.
+
 ---
 
 ## What This Is

@@ -149,6 +149,60 @@
   }
 }
 
+@media (max-width: 640px) {
+  .proui-shell {
+    padding: 12px;
+    gap: 12px;
+    min-height: calc(100dvh - var(--showcase-header-height, 60px));
+  }
+
+  .proui-hero-row {
+    min-height: auto;
+    gap: 12px;
+  }
+
+  .proui-analytics-row,
+  .proui-brands-row {
+    gap: 12px;
+  }
+
+  .proui-glass {
+    border-radius: 28px;
+  }
+
+  .proui-led-cell {
+    font-size: clamp(18px, 5vw, 32px);
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+
+  .proui-pill-group {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .proui-platform-capsule {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .proui-platform-capsule::-webkit-scrollbar {
+    display: none;
+  }
+
+  .proui-list-row {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .proui-nav-pill {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+}
+
 /* ── Glass material ── */
 .proui-material {
   position: relative;

@@ -135,13 +135,13 @@ export default function GlassUIDashboard({
   return (
     <div ref={rootRef} className="glass-aurora-void font-sans text-[var(--glass-text-primary)]">
       <div className="relative z-10 flex min-h-[calc(100vh-60px)] flex-col">
-        <header className="glass-level-2 sticky top-0 z-30 mx-5 mt-5 flex h-[72px] items-center gap-4 rounded-[24px] px-5">
+        <header className="glass-level-2 sticky top-0 z-30 mx-3 mt-3 flex min-h-[var(--glass-topbar-height)] flex-wrap items-center gap-3 rounded-[20px] px-3 py-3 sm:mx-5 sm:mt-5 sm:flex-nowrap sm:gap-4 sm:rounded-[24px] sm:px-5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--glass-accent-primary)] to-[var(--glass-accent-primary-end)] shadow-lg">
             <TrendingUp className="h-5 w-5 text-white" strokeWidth={2} />
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-semibold tracking-tight">Dashboard</h1>
+          <div className="min-w-0 flex-1 basis-full sm:basis-auto">
+            <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">Dashboard</h1>
             <p className="truncate text-sm text-[var(--glass-text-secondary)]">
               Analytics overview · {rangeLabel[range]} · {platformLabel[platform]}
             </p>
@@ -202,7 +202,7 @@ export default function GlassUIDashboard({
           </div>
         </header>
 
-        <main className="mx-auto grid w-full max-w-[1440px] grid-cols-12 gap-5 p-5">
+        <main className="mx-auto grid w-full max-w-[1440px] grid-cols-12 gap-3 p-3 sm:gap-5 sm:p-5">
             {/* Filters row */}
             <div className="col-span-12 flex flex-wrap items-center gap-3">
               <div className="flex flex-wrap gap-2" role="group" aria-label="Date range">
@@ -235,12 +235,12 @@ export default function GlassUIDashboard({
             </div>
 
             {/* Hero KPI — Revenue */}
-            <div className="glass-card glass-level-2 col-span-12 p-8 lg:col-span-5">
+            <div className="glass-card glass-level-2 col-span-12 p-5 sm:p-8 lg:col-span-5">
               <div className="relative z-10 flex flex-col gap-6">
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="text-sm font-medium text-[var(--glass-text-secondary)]">Revenue</p>
-                    <p className="mt-1 text-4xl font-semibold tracking-tight glass-accent-gradient">
+                    <p className="mt-1 text-3xl font-semibold tracking-tight glass-accent-gradient sm:text-4xl">
                       {formatCurrency(metrics.revenue)}
                     </p>
                   </div>

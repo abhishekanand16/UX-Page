@@ -215,3 +215,85 @@ html.dark .uirefine-card {
   border-color: var(--color-accent-primary);
   color: var(--color-accent-primary);
 }
+
+@media (max-width: 640px) {
+  .uirefine-nav-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .uirefine-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .uirefine-nav-item {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .uirefine-filter-btn {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .uirefine-search {
+    max-width: none;
+  }
+
+  .uirefine-alerts-table {
+    display: none;
+  }
+
+  .uirefine-alerts-cards {
+    display: flex;
+  }
+}
+
+@media (min-width: 641px) {
+  .uirefine-alerts-cards {
+    display: none;
+  }
+}
+
+.uirefine-alert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--color-bg-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.uirefine-alert-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uirefine-alert-card-service {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.uirefine-alert-card-time {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.uirefine-alert-card-message {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}

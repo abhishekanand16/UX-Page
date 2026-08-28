@@ -218,7 +218,7 @@ export default function UIRefineDashboard({
           borderColor: "var(--color-border-default)",
         }}
       >
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-4">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-3 py-4 sm:px-5">
           <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_minmax(200px,360px)_auto]">
             <div className="flex items-center gap-3 min-w-0">
               <div
@@ -304,7 +304,7 @@ export default function UIRefineDashboard({
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-2" aria-label="Dashboard sections">
+          <nav className="uirefine-nav-scroll flex flex-wrap items-center gap-2" aria-label="Dashboard sections">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -321,7 +321,7 @@ export default function UIRefineDashboard({
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1280px] w-full px-5 pb-8 pt-6">
+      <main className="mx-auto max-w-[1280px] w-full px-3 pb-8 pt-4 sm:px-5 sm:pt-6">
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Time range">
             {RANGES.map((r) => (
@@ -491,7 +491,7 @@ export default function UIRefineDashboard({
             </ul>
           </div>
 
-          <div className="uirefine-card col-span-1 md:col-span-12 p-6 overflow-x-auto">
+          <div className="uirefine-card col-span-1 md:col-span-12 p-4 sm:p-6 overflow-x-auto">
             <p
               className="text-xs font-semibold uppercase tracking-wider mb-4"
               style={{ color: "var(--color-text-muted)" }}
@@ -503,50 +503,64 @@ export default function UIRefineDashboard({
                 No alerts match your search.
               </p>
             ) : (
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr
-                    className="text-xs font-semibold uppercase tracking-wider"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    <th className="pb-3 pr-4 font-semibold">Service</th>
-                    <th className="pb-3 pr-4 font-semibold">Message</th>
-                    <th className="pb-3 pr-4 font-semibold">Status</th>
-                    <th className="pb-3 font-semibold text-right">Time</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <>
+                <div className="uirefine-alerts-cards flex-col gap-3">
                   {filteredAlerts.map((alert) => (
-                    <tr
-                      key={alert.id}
-                      className="border-t transition-colors duration-200 hover:opacity-90"
-                      style={{ borderColor: "var(--color-border-subtle)" }}
-                    >
-                      <td
-                        className="py-3 pr-4 text-sm font-medium whitespace-nowrap"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {alert.service}
-                      </td>
-                      <td
-                        className="py-3 pr-4 text-sm"
-                        style={{ color: "var(--color-text-secondary)" }}
-                      >
-                        {alert.message}
-                      </td>
-                      <td className="py-3 pr-4">
-                        <StatusPill status={alert.status} />
-                      </td>
-                      <td
-                        className="py-3 text-sm text-right tabular-nums whitespace-nowrap"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {alert.time}
-                      </td>
-                    </tr>
+                    <div key={alert.id} className="uirefine-alert-card">
+                      <div className="uirefine-alert-card-header">
+                        <span className="uirefine-alert-card-service">{alert.service}</span>
+                        <time className="uirefine-alert-card-time">{alert.time}</time>
+                      </div>
+                      <p className="uirefine-alert-card-message">{alert.message}</p>
+                      <StatusPill status={alert.status} />
+                    </div>
                   ))}
-                </tbody>
-              </table>
+                </div>
+                <table className="uirefine-alerts-table w-full text-left border-collapse">
+                  <thead>
+                    <tr
+                      className="text-xs font-semibold uppercase tracking-wider"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      <th className="pb-3 pr-4 font-semibold">Service</th>
+                      <th className="pb-3 pr-4 font-semibold">Message</th>
+                      <th className="pb-3 pr-4 font-semibold">Status</th>
+                      <th className="pb-3 font-semibold text-right">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredAlerts.map((alert) => (
+                      <tr
+                        key={alert.id}
+                        className="border-t transition-colors duration-200 hover:opacity-90"
+                        style={{ borderColor: "var(--color-border-subtle)" }}
+                      >
+                        <td
+                          className="py-3 pr-4 text-sm font-medium whitespace-nowrap"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {alert.service}
+                        </td>
+                        <td
+                          className="py-3 pr-4 text-sm"
+                          style={{ color: "var(--color-text-secondary)" }}
+                        >
+                          {alert.message}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <StatusPill status={alert.status} />
+                        </td>
+                        <td
+                          className="py-3 text-sm text-right tabular-nums whitespace-nowrap"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          {alert.time}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
             )}
           </div>
         </div>
